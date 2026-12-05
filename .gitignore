@@ -1,0 +1,6 @@
+/OASN1
+*.exe
+*.test
+*.out
+dist/
+build/
