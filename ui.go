@@ -16,7 +16,7 @@ import (
 
 const (
 	appName    = "OASN1"
-	appVersion = "1.0.0"
+	appVersion = "1.0"
 	appAuthor  = "khaled.s.haddad"
 	appWebsite = "owlsec.org"
 	appTagline = "ASN.1 · DER · BER · X.509 Decoder Lab"
