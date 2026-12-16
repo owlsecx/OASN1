@@ -7,7 +7,7 @@
 //	Author  : khaled.s.haddad
 //	Website : owlsec.org
 //	Version : 1.0  — Professional Edition
-//	License : MIT
+//	License : GPL-3.0
 //	Go      : 1.21+  (standard library only)
 //
 //	Changelog v1.0
