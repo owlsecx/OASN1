@@ -6,11 +6,11 @@
 //
 //	Author  : khaled.s.haddad
 //	Website : owlsec.org
-//	Version : 1.0  — Professional Edition
+//	Version : 2.0.0  — Professional Edition
 //	License : GPL-3.0
 //	Go      : 1.21+  (standard library only)
 //
-//	Changelog v1.0
+//	Changelog v1.0.0
 //	─────────────────────────────────────────────────────────
 //	[NEW]  OWL Professional UI: cyan/magenta palette, ANSI
 //	       Shadow banner, ◈ headers, ┌─ sections, help screen
@@ -71,6 +71,8 @@ func cliUsage() {
 	u.F("--build SPEC", "Build DER from text (see Help)")
 	u.F("--tree-json [FILE]", "Print the tree as JSON")
 	u.F("--demo DIR", "Write demo samples")
+	u.F("--batch DIR", "Inspect every file in DIR into one posture table")
+	u.F("--fail-on SEV", "CI gate: exit 3 if any finding >= critical|high|medium|low")
 	u.H("Input & output")
 	u.F("--hex STRING / --b64 STRING", "Decode data given on the command line")
 	u.F("--out FILE", "Write raw DER (for --der, --strparse, --build)")
@@ -89,9 +91,12 @@ func cliMain(args []string) int {
 	fs.SetOutput(io.Discard)
 	var (
 		decode, cert, key, lint, oid, der, build, demo, hexS, b64S, out, pemL, saveFile string
+		batchDir, failOn                                                                string
 		strparse                                                                        int
 		asn1parse, noEncaps, treeJSON, jsonOut, noCol, version, help                    bool
 	)
+	fs.StringVar(&batchDir, "batch", "", "")
+	fs.StringVar(&failOn, "fail-on", "", "")
 	fs.StringVar(&decode, "decode", "", "")
 	fs.StringVar(&cert, "cert", "", "")
 	fs.StringVar(&key, "key", "", "")
@@ -182,6 +187,8 @@ func cliMain(args []string) int {
 		return in, path, err
 	}
 	switch {
+	case batchDir != "":
+		return runBatch(batchDir, failOn)
 	case demo != "":
 		files, err := demoFiles()
 		if err == nil {

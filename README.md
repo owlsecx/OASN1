@@ -10,11 +10,11 @@ A single Go binary for taking encoded structures apart and putting them back tog
   <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.22+"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OASN1/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OASN1/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -49,6 +49,8 @@ It leans entirely on the Go standard library (`encoding/asn1` is *not* used for 
 | `--build`    | build DER from a text spec |
 | `--tree-json`| emit the parse tree as JSON |
 | `--demo`     | drop a set of sample files to play with |
+| `--batch`    | inspect every file in a directory into one posture table |
+| `--fail-on`  | CI gate: exit 3 if any finding reaches `critical\|high\|medium\|low` |
 
 Input can come from a file, stdin (`-`), or straight on the command line with `--hex` / `--b64`.
 
@@ -57,6 +59,7 @@ OASN1 cert.pem --cert
 OASN1 --hex 300d06092a864886f70d0101010500
 OASN1 --oid 1.3.6.1.5.5.7.3.1
 OASN1 --build 'SEQUENCE { INTEGER 1, UTF8String "hi" }' --out out.der
+OASN1 --batch ./certs --fail-on high    # audit a folder of certificates
 OASN1                       # interactive lab
 ```
 
@@ -72,7 +75,7 @@ OASN1                       # interactive lab
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OASN1` from the
-[v1.0 release](https://github.com/owlsecx/OASN1/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OASN1/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OASN1
